@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: computer-deposit-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: local-root-password-change-me
+      MYSQL_DATABASE: computer_deposit_tracker
+      MYSQL_USER: computer_tracker
+      MYSQL_PASSWORD: change-this-password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "computer_tracker", "-pchange-this-password"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data:

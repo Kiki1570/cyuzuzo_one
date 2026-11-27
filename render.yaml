@@ -1,6 +1,3 @@
-# Render Blueprint: deploy the API and React frontend together.
-# Before creating the Render Blueprint, create a MongoDB Atlas database and have its
-# connection URI ready. Render will prompt for MONGO_URI because sync is disabled.
 services:
   - type: web
     name: computer-deposit-api
@@ -12,8 +9,18 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: MONGO_URI
+      - key: DB_HOST
         sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: computer_deposit_tracker
+      - key: DB_SSL
+        value: "true"
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_ORIGIN
